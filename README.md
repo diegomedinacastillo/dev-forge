@@ -53,7 +53,7 @@ forge-keeper commands:
 | Plugin | Purpose | Commands |
 |--------|---------|----------|
 | **forge-superpowers** | TDD, debugging, parallel agents, code review, worktrees, plans | Skills-based (auto-triggered) |
-| **forge-mattpocock** | Alternative skills framework: grill / to-prd (waves) / tdd / diagnose / improve-architecture / zoom-out / caveman. Coexists with forge-superpowers | Skills-based (auto-triggered) |
+| **forge-mattpocock** | Alternative skills framework: grill / to-prd (waves) / tdd / diagnose / improve-architecture. Coexists with forge-superpowers | Skills-based (auto-triggered) |
 | **forge-deep-review** | Specialized review agents (tests, errors, types, comments, simplification) + automated PR review with inline GitHub comments | `/deep-review`, `/pr-review` |
 | **forge-brainstorming** | Teammate-driven full lifecycle with 5 persistent agents (requires forge-superpowers) | `/brainstorming` |
 | **forge-deepthink** | Structured deep-thinking protocol — 7-slot pre-filled interview, then audit-ready answer with reasoning, confidence-tagged assumptions, red team, pre-mortem, and validation steps. Stays active for the session | `/deepthink` |

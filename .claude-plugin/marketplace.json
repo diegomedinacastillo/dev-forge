@@ -5,8 +5,8 @@
     "email": "me@dmedina.dev"
   },
   "metadata": {
-    "description": "Dev Forge — opinionated Claude Code plugins for project bootstrapping and ongoing context maintenance.",
-    "version": "3.1.0"
+    "description": "Dev Forge \u2014 opinionated Claude Code plugins for project bootstrapping and ongoing context maintenance.",
+    "version": "4.0.0"
   },
   "plugins": [
     {
@@ -37,7 +37,7 @@
         "url": "https://github.com/dmedina-dev/dev-forge.git",
         "path": "plugins/forge-superpowers"
       },
-      "version": "1.1.2",
+      "version": "1.2.0",
       "upstream": {
         "repo": "obra/superpowers",
         "ref": "v5.1.0",
@@ -134,7 +134,7 @@
         "url": "https://github.com/dmedina-dev/dev-forge.git",
         "path": "plugins/forge-frontend-design"
       },
-      "version": "1.0.3",
+      "version": "1.1.0",
       "upstream": {
         "repo": "anthropics/claude-plugins-official",
         "ref": "main",
@@ -166,7 +166,7 @@
     },
     {
       "name": "forge-export",
-      "description": "Exports a dev-forge marketplace into a new standalone marketplace repository. Interview-driven: select plugins, apply customizations, generate complete structure. Disposable — uninstall after use.",
+      "description": "Exports a dev-forge marketplace into a new standalone marketplace repository. Interview-driven: select plugins, apply customizations, generate complete structure. Disposable \u2014 uninstall after use.",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/dmedina-dev/dev-forge.git",
@@ -176,7 +176,7 @@
     },
     {
       "name": "forge-brainstorming",
-      "description": "Full-lifecycle teammate orchestration: discovery, design, planning, TDD execution, deep review, and PR — single /brainstorming command with 5 persistent named agents (scout, architect, builder, reviewer, closer).",
+      "description": "Full-lifecycle teammate orchestration: discovery, design, planning, TDD execution, deep review, and PR \u2014 single /brainstorming command with 5 persistent named agents (scout, architect, builder, reviewer, closer).",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/dmedina-dev/dev-forge.git",
@@ -189,7 +189,7 @@
     },
     {
       "name": "forge-profiles",
-      "description": "Plugin profile manager — switch between sets of active plugins and MCP servers per work mode. Reduces context by keeping only relevant tools loaded. Three commands: /profile-create, /profile-list, /profile-change.",
+      "description": "Plugin profile manager \u2014 switch between sets of active plugins and MCP servers per work mode. Reduces context by keeping only relevant tools loaded. Three commands: /profile-create, /profile-list, /profile-change.",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/dmedina-dev/dev-forge.git",
@@ -199,13 +199,13 @@
     },
     {
       "name": "forge-mattpocock",
-      "description": "Engineering & productivity skills curated from mattpocock/skills: grill-me, grill-with-docs, to-prd, tdd, diagnose, improve-codebase-architecture, zoom-out, caveman. An alternative skill framework to forge-superpowers.",
+      "description": "Engineering & productivity skills curated from mattpocock/skills: grill-me, grill-with-docs, to-prd, tdd, diagnose, improve-codebase-architecture. An alternative skill framework to forge-superpowers.",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/dmedina-dev/dev-forge.git",
         "path": "plugins/forge-mattpocock"
       },
-      "version": "1.1.2",
+      "version": "2.0.0",
       "upstream": {
         "repo": "mattpocock/skills",
         "ref": "main",
@@ -214,7 +214,7 @@
     },
     {
       "name": "forge-ui-forge",
-      "description": "UI prototyping: iterative HTML screen variations, click-to-annotate overlay (click for point pins, Shift+drag for area selection), hot-reload dev server with 🚀 Send to Claude and SSE auto-reload, per-project registry of reusable components and fixtures. Phases 2/3/4 are delegated to specialized subagents (ui-forge-variator, ui-forge-iterator, ui-forge-distiller) so the main session stays light on context. Produces framework-agnostic specs for downstream implementation. Plus live mode that proxies an existing dev server and injects the overlay (opt-in, requires aiohttp).",
+      "description": "UI prototyping: iterative HTML screen variations, click-to-annotate overlay (click for point pins, Shift+drag for area selection), hot-reload dev server with \ud83d\ude80 Send to Claude and SSE auto-reload, per-project registry of reusable components and fixtures. Phases 2/3/4 are delegated to specialized subagents (ui-forge-variator, ui-forge-iterator, ui-forge-distiller) so the main session stays light on context. Produces framework-agnostic specs for downstream implementation. Plus live mode that proxies an existing dev server and injects the overlay (opt-in, requires aiohttp).",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/dmedina-dev/dev-forge.git",

@@ -3,17 +3,17 @@
     "type": "github",
     "repo": "obra/superpowers",
     "path": "",
-    "ref": "v5.1.0",
-    "commit": "f2cbfbefeb",
-    "fetched_at": "2026-05-21",
+    "ref": "v6.2.0",
+    "commit": "3dcbd5c4b48e02263fbf4a3c01e3fe4f81d584d9",
+    "fetched_at": "2026-08-10",
     "check_url": "https://github.com/obra/superpowers/releases"
   },
   "upstream_status": {
-    "last_checked": "2026-05-21",
-    "latest_ref": "v5.1.0",
-    "latest_commit": "f2cbfbefeb",
+    "last_checked": "2026-08-10",
+    "latest_ref": "v6.2.0",
+    "latest_commit": "3dcbd5c4b48e02263fbf4a3c01e3fe4f81d584d9",
     "has_updates": false,
-    "summary": "On latest release v5.1.0; no upstream changes since.",
+    "summary": "Synced v5.1.0 -> v6.2.0. Upstream rebased as base; customizations re-applied by intent, not by literal diff.",
     "changes": []
   },
   "customizations": [
@@ -22,238 +22,169 @@
       "type": "excluded",
       "target": "tests/",
       "summary": "Excluded upstream test infrastructure",
-      "reason": "Tests are for validating the upstream ecosystem, not relevant to our plugin usage"
+      "reason": "Only relevant to the upstream project's CI"
     },
     {
       "id": "custom-02",
       "type": "excluded",
       "target": ".github/",
       "summary": "Excluded upstream CI/CD workflows",
-      "reason": "Upstream project CI, not applicable to dev-forge"
+      "reason": "Not applicable to dev-forge"
     },
     {
       "id": "custom-03",
       "type": "excluded",
-      "target": ".codex/",
-      "summary": "Excluded Codex platform integration",
-      "reason": "Only using Claude Code, no other AI platforms"
+      "target": ".cursor-plugin/",
+      "summary": "Excluded Cursor editor plugin config",
+      "reason": "Claude Code only"
     },
     {
       "id": "custom-04",
       "type": "excluded",
-      "target": ".cursor-plugin/",
-      "summary": "Excluded Cursor editor plugin config",
-      "reason": "Only using Claude Code, no other AI platforms"
+      "target": ".opencode/",
+      "summary": "Excluded OpenCode platform integration",
+      "reason": "Claude Code only"
     },
     {
       "id": "custom-05",
       "type": "excluded",
-      "target": ".opencode/",
-      "summary": "Excluded OpenCode platform integration",
-      "reason": "Only using Claude Code, no other AI platforms"
+      "target": "gemini-extension.json, GEMINI.md",
+      "summary": "Excluded Gemini CLI integration and docs",
+      "reason": "Claude Code only"
     },
     {
       "id": "custom-06",
       "type": "excluded",
-      "target": "gemini-extension.json",
-      "summary": "Excluded Gemini CLI integration",
-      "reason": "Only using Claude Code, no other AI platforms"
+      "target": ".kimi-plugin/, .pi/, .agents/",
+      "summary": "Excluded Kimi, Pi and generic-agent platform integrations (new in v6.x)",
+      "reason": "Claude Code only. Replaces the retired .codex/ exclusion \u2014 upstream removed that directory by v6.2.0"
     },
     {
       "id": "custom-07",
       "type": "excluded",
-      "target": "GEMINI.md",
-      "summary": "Excluded Gemini platform docs",
-      "reason": "Only using Claude Code, no other AI platforms"
+      "target": "hooks/hooks-cursor.json, hooks/run-hook.cmd",
+      "summary": "Excluded Cursor hooks config and the multi-platform hook runner",
+      "reason": "Claude Code only; hooks.json invokes session-start directly (see custom-13)"
     },
     {
       "id": "custom-08",
       "type": "excluded",
-      "target": "hooks/hooks-cursor.json",
-      "summary": "Excluded Cursor-specific hooks config",
-      "reason": "Only using Claude Code, no Cursor integration needed"
+      "target": "package.json, docs/, RELEASE-NOTES.md, CODE_OF_CONDUCT.md, .pre-commit-config.yaml",
+      "summary": "Excluded upstream project scaffolding",
+      "reason": "Repo-level tooling and docs for the upstream project, not plugin content"
     },
     {
       "id": "custom-09",
       "type": "excluded",
-      "target": "hooks/run-hook.cmd",
-      "summary": "Excluded Windows hook runner",
-      "reason": "Linux/macOS only, no Windows support needed"
+      "target": "AGENTS.md, CLAUDE.md, assets/, scripts/sync-to-codex-plugin.sh",
+      "summary": "Excluded marketplace-level agent docs, branding assets and Codex mirror tooling",
+      "reason": "dev-forge supplies its own CLAUDE.md and branding; Codex mirroring is out of scope"
     },
     {
       "id": "custom-10",
       "type": "removed",
       "target": "skills/writing-skills/",
       "summary": "Removed writing-skills skill",
-      "reason": "Using Anthropic official skill-creator instead"
+      "reason": "Overlaps with claude-plugins-official/skill-creator. v6.2.0 re-check: the only inbound reference was a parenthetical in test-driven-development/writing-good-tests.md, dereferenced in custom-16"
     },
     {
       "id": "custom-11",
       "type": "removed",
       "target": "skills/using-superpowers/",
       "summary": "Removed using-superpowers meta-skill",
-      "reason": "Meta-skill for the superpowers ecosystem, not applicable in dev-forge context"
+      "reason": "dev-forge surfaces skills through its own marketplace. v6.2.0 re-check: upstream's session-start now injects this skill's body, and executing-plans points at its references/ \u2014 both dereferenced in custom-14 and custom-16"
     },
     {
       "id": "custom-12",
       "type": "modified",
       "target": "skills/brainstorming/SKILL.md",
-      "summary": "Reduced trigger sensitivity to complex requirements only",
-      "reason": "Original trigger was too aggressive, activating brainstorming on simple requests. Changed to only trigger on complex, multi-faceted requirements"
+      "summary": "Reduced trigger sensitivity to complex, multi-faceted requirements only",
+      "reason": "Upstream's trigger became MORE aggressive in v6.x ('You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior'), which fires on nearly every request. Local description restored as a folded block scalar"
     },
     {
       "id": "custom-13",
       "type": "modified",
       "target": "hooks/hooks.json",
-      "summary": "Removed Cursor platform detection from session-start hook",
-      "reason": "Only using Claude Code, simplified hook command path. Upstream v5.1.0 changed this file to invoke hooks/run-hook.cmd (Windows-style runner); we explicitly kept the direct bash invocation since custom-09 excludes run-hook.cmd"
+      "summary": "Invoke session-start directly with bash instead of via run-hook.cmd",
+      "reason": "run-hook.cmd is the excluded multi-platform runner (custom-07). Kept upstream's v6.2.0 \"shell\": \"bash\" key so Windows still dispatches through Git Bash"
     },
     {
       "id": "custom-14",
       "type": "modified",
       "target": "hooks/session-start",
-      "summary": "Removed multi-platform detection, Claude Code only",
-      "reason": "Stripped Cursor/Copilot platform branches and the using-superpowers content injection (custom-11 removed that skill). Kept only Claude Code SessionStart output format"
+      "summary": "Claude Code output branch only; dropped the using-superpowers injection",
+      "reason": "Upstream v6.2.0 reads skills/using-superpowers/SKILL.md, which is removed here (custom-11) \u2014 the hook would emit a read error into every session. Emits the generic 'You have superpowers skills available' context instead. Retains upstream's printf-over-heredoc workaround for the bash 5.3+ hang (obra/superpowers#571)"
     },
     {
       "id": "custom-15",
-      "type": "excluded",
-      "target": "package.json",
-      "summary": "Excluded npm package config",
-      "reason": "Upstream project packaging, not relevant to plugin usage"
+      "type": "modified",
+      "target": "skills/{executing-plans,writing-plans,systematic-debugging,subagent-driven-development,test-driven-development}/*.md",
+      "summary": "Rewrote 15 dangling 'superpowers:<skill>' cross-references to 'forge-superpowers:<skill>'",
+      "reason": "Plugin is installed under the forge-superpowers name; bare 'superpowers:' skill references do not resolve"
     },
     {
       "id": "custom-16",
-      "type": "excluded",
-      "target": "docs/",
-      "summary": "Excluded upstream documentation",
-      "reason": "Upstream project docs, dev-forge has its own documentation"
+      "type": "modified",
+      "target": "skills/executing-plans/SKILL.md, skills/test-driven-development/writing-good-tests.md",
+      "summary": "Dereferenced pointers to the two removed skills",
+      "reason": "executing-plans linked '../using-superpowers/references/' inside a multi-platform note (now a platform-neutral subagent note); writing-good-tests.md cited 'superpowers:writing-skills' parenthetically (now dropped). Both targets are removed here (custom-10, custom-11)"
     },
     {
       "id": "custom-17",
-      "type": "excluded",
-      "target": "CHANGELOG.md",
-      "summary": "Excluded upstream changelog",
-      "reason": "Change tracking handled by customizations.json upstream_status"
+      "type": "modified",
+      "target": "skills/brainstorming/visual-companion.md, skills/brainstorming/SKILL.md",
+      "summary": "Prefixed the seven start-server.sh / stop-server.sh invocations and the visual-companion.md reference with ${CLAUDE_PLUGIN_ROOT}",
+      "reason": "Upstream uses skill-relative paths, which do not resolve from the session CWD"
     },
     {
       "id": "custom-18",
-      "type": "excluded",
-      "target": "RELEASE-NOTES.md",
-      "summary": "Excluded upstream release notes",
-      "reason": "Release info tracked via upstream_status in customizations.json"
+      "type": "modified",
+      "target": "skills/subagent-driven-development/{SKILL.md,re-review-prompt.md,task-reviewer-prompt.md}",
+      "summary": "Prefixed the sdd-workspace / task-brief / review-package invocations with ${CLAUDE_PLUGIN_ROOT}",
+      "reason": "Same defect class as custom-17, in the scripts/ directory v6.2.0 introduced. Upstream hedges with 'from this skill's directory' in prose; an absolute path is unambiguous, so that hint was dropped"
     },
     {
       "id": "custom-19",
-      "type": "excluded",
-      "target": "CODE_OF_CONDUCT.md",
-      "summary": "Excluded upstream code of conduct",
-      "reason": "Not relevant to plugin functionality"
+      "type": "removed",
+      "target": "skills/writing-plans/plan-document-reviewer-prompt.md, skills/brainstorming/spec-document-reviewer-prompt.md",
+      "summary": "Removed two orphaned reviewer subagent prompts",
+      "reason": "Not referenced by any SKILL.md. Re-verified against v6.2.0 \u2014 still orphaned after the SDD restructure"
     },
     {
       "id": "custom-20",
       "type": "excluded",
-      "target": "AGENTS.md",
-      "summary": "Excluded marketplace-level AI agent contributor guidelines (added v5.1.0)",
-      "reason": "Targets contributors submitting PRs to obra/superpowers, not relevant in a downstream dev-forge consumer"
+      "target": "skills/systematic-debugging/{CREATION-LOG.md,test-academic.md,test-pressure-1.md,test-pressure-2.md,test-pressure-3.md}",
+      "summary": "Excluded upstream skill-development test fixtures shipped inside the skill directory",
+      "reason": "Authoring artifacts, not skill content; unreferenced by SKILL.md"
     },
     {
       "id": "custom-21",
-      "type": "excluded",
-      "target": "CLAUDE.md",
-      "summary": "Excluded marketplace-level CLAUDE.md (added v5.1.0; symlinks AGENTS.md upstream)",
-      "reason": "Upstream contributor guidance for the obra/superpowers repo itself; dev-forge has its own project-level CLAUDE.md"
+      "type": "modified",
+      "target": ".claude-plugin/plugin.json",
+      "summary": "Renamed plugin (superpowers -> forge-superpowers), dev-forge version tracking, dev-forge author/repository fields",
+      "reason": "dev-forge marketplace identity"
     },
     {
       "id": "custom-22",
-      "type": "excluded",
-      "target": "assets/",
-      "summary": "Excluded upstream branding assets (added v5.1.0)",
-      "reason": "Project branding (icons, SVG) for the upstream marketplace listing, not needed in vendored skills"
+      "type": "modified",
+      "target": "skills/*/SKILL.md (12 files)",
+      "summary": "Added post-frontmatter origin attribution comments (Curated from obra/superpowers/skills/<dir> \u00b7 MIT, Unmodified or Adapted with the specific change)",
+      "reason": "Repo convention for externally curated skills (.claude/rules/plugin-authoring.md)"
     },
     {
       "id": "custom-23",
       "type": "excluded",
-      "target": "scripts/sync-to-codex-plugin.sh",
-      "summary": "Excluded Codex plugin mirror tooling (added v5.1.0)",
-      "reason": "Upstream maintainer tooling for mirroring superpowers into the OpenAI Codex plugin marketplace, irrelevant downstream"
-    },
+      "target": ".version-bump.json, scripts/bump-version.sh",
+      "summary": "Excluded upstream version-bump tooling",
+      "reason": "dev-forge versions this plugin through /release and marketplace.json, so the upstream bump script is inert. The previous customizations.json declared it excluded while both files were in fact present in the tree; the files are now removed so the declaration and the tree agree. Nothing else references them"
+    }
+  ],
+  "retired_customizations": [
     {
-      "id": "custom-24",
-      "type": "excluded",
-      "target": ".version-bump.json",
-      "summary": "Excluded upstream version-bump tooling config",
-      "reason": "Maintainer-only release tooling; we use dev-forge's own /release flow"
-    },
-    {
-      "id": "custom-25",
-      "type": "modified",
-      "target": ".claude-plugin/plugin.json",
-      "summary": "Renamed plugin (superpowers → forge-superpowers), reset version to dev-forge's tracking, replaced upstream author/repository fields with dev-forge's",
-      "reason": "Each dev-forge plugin is published independently under the forge-* namespace; version is tracked at the dev-forge marketplace level, not aligned to upstream releases"
-    },
-    {
-      "id": "custom-26",
-      "type": "modified",
-      "target": "skills/{executing-plans,writing-plans,systematic-debugging,subagent-driven-development}/SKILL.md",
-      "summary": "Rewrote 19 dangling 'superpowers:<skill>' cross-references to 'forge-superpowers:<skill>'",
-      "reason": "Completes the plugin rename started in custom-25: plugin.json was renamed to forge-superpowers but skill cross-references still pointed at the upstream 'superpowers' namespace, which does not exist in dev-forge installs"
-    },
-    {
-      "id": "custom-27",
-      "type": "modified",
-      "target": "skills/brainstorming/visual-companion.md",
-      "summary": "Prefixed all seven script invocations (start-server.sh x6, stop-server.sh x1) with ${CLAUDE_PLUGIN_ROOT}/skills/brainstorming/",
-      "reason": "Bare relative 'scripts/...' paths only resolve when CWD is the skill directory; plugin convention requires ${CLAUDE_PLUGIN_ROOT} for all hook/script paths"
-    },
-    {
-      "id": "custom-28",
-      "type": "modified",
-      "target": "skills/brainstorming/SKILL.md",
-      "summary": "Replaced stale in-frontmatter attribution comments (said v5.0.7) with the repo-standard single-line HTML comment after the frontmatter; fixed visual-companion.md reference to use ${CLAUDE_PLUGIN_ROOT}",
-      "reason": "Attribution claimed v5.0.7 while origin.ref is v5.1.0; repo convention (plugin-authoring.md) places a 'Curated from' HTML comment immediately after the frontmatter. The bare relative path to visual-companion.md would not resolve at runtime"
-    },
-    {
-      "id": "custom-29",
-      "type": "modified",
+      "id": "custom-29 (v5.1.0 numbering)",
       "target": "skills/finishing-a-development-branch/SKILL.md",
-      "summary": "Options 1 and 4 now capture GIT_DIR/GIT_COMMON/WORKTREE_PATH before cd-ing to the main repo root; Step 6 consumes the pre-captured values instead of re-deriving from CWD",
-      "reason": "Upstream bug: Step 5 cd's to $MAIN_ROOT before Step 6 derives workspace state from CWD, so cleanup always saw a normal repo and never removed the worktree"
-    },
-    {
-      "id": "custom-30",
-      "type": "modified",
-      "target": "skills/requesting-code-review/SKILL.md",
-      "summary": "Prepended the WHAT to the description ('Dispatch a fresh-context code-reviewer subagent to check completed work.')",
-      "reason": "Upstream description only stated WHEN to trigger, never WHAT the skill does, making trigger matching unreliable"
-    },
-    {
-      "id": "custom-31",
-      "type": "removed",
-      "target": "skills/writing-plans/plan-document-reviewer-prompt.md",
-      "summary": "Removed orphaned plan-reviewer subagent prompt",
-      "reason": "Contradicts v5.1.0's inline self-review (SKILL.md explicitly says the plan review is 'not a subagent dispatch') and is referenced nowhere"
-    },
-    {
-      "id": "custom-32",
-      "type": "removed",
-      "target": "skills/brainstorming/spec-document-reviewer-prompt.md",
-      "summary": "Removed orphaned spec-reviewer subagent prompt",
-      "reason": "Upstream v5.1.0 replaced the subagent review loop with inline spec self-review; the prompt file is referenced nowhere"
-    },
-    {
-      "id": "custom-33",
-      "type": "excluded",
-      "target": "skills/systematic-debugging/{CREATION-LOG.md,test-academic.md,test-pressure-1.md,test-pressure-2.md,test-pressure-3.md}",
-      "summary": "Excluded upstream skill-development test fixtures shipped inside the skill directory",
-      "reason": "Like custom-01, these validate the upstream ecosystem (skill creation log and pressure-test scenarios), not relevant to our plugin usage; referenced nowhere in shipped content"
-    },
-    {
-      "id": "custom-34",
-      "type": "modified",
-      "target": "skills/*/SKILL.md (11 files)",
-      "summary": "Added post-frontmatter origin attribution comments (Curated from obra/superpowers/skills/<dir> · MIT, Unmodified/Adapted per pinned-upstream diff) to the 11 vendored skills that lacked one",
-      "reason": "Repo convention (.claude/rules/plugin-authoring.md): externally curated skills note origin at top of SKILL.md; backfill from the 2026-06-09 skill review (Wave 4)"
+      "summary": "Captured GIT_DIR/GIT_COMMON/WORKTREE_PATH before cd-ing to the main repo root, so Step 6 would not re-derive them from the wrong CWD and skip worktree cleanup",
+      "reason_retired": "Absorbed upstream in v6.2.0 \u2014 Step 2 now captures all three values up front with an explicit comment ('Capture now, while still inside the workspace'), and Step 6 consumes them. Local patch dropped as redundant"
     }
   ]
 }

@@ -4,6 +4,37 @@ All notable changes to the dev-forge marketplace are documented here. Version bu
 
 > Format: each release lists plugin bumps as `name: old → new (level)` and breaking changes get a **Migration** block with explicit steps.
 
+## v4.0.0 — 2026-08-11
+
+Upstream sync release across three external plugins, all rebased **upstream-first**: the vendored tree is reset to upstream and each customization is re-applied by intent rather than by replaying its diff. The breaking change is in forge-mattpocock, which drops two skills upstream deleted.
+
+**Plugins bumped:**
+- `forge-mattpocock`: `1.1.2` → `2.0.0` (**major** — synced to `main @ 84fdeffd12`. `caveman` and `zoom-out` **removed**, following upstream deletions (`7d3ada9`, `e112a6b`). Upstream restructured heavily — `diagnose` → `diagnosing-bugs`, `to-prd` → `to-spec`, `improve-codebase-architecture` split into a new `codebase-design` skill — but dev-forge keeps its own skill names and file layout and ports content only, so the keeper-shaped adaptations survive. Content ported: `diagnose` gains a Redact section, a "tight loop that goes red" completion criterion and a Phase 2 minimise step; `tdd` gains the tautological-test anti-pattern and the seams framing; `improve-codebase-architecture` gains the YAGNI git-hot-spot scoping step; `to-prd` gains the one-ideal-seam line. `grill-me` and `grill-with-docs` are now dev-forge-maintained forks — upstream gutted both to pointers at `/grilling` and `/domain-modeling`, which are outside the vendored subset)
+- `forge-superpowers`: `1.1.2` → `1.2.0` (minor — synced `v5.1.0` → `v6.2.0`. Upstream brings an SDD lifecycle restructure (plan-scoped `.superpowers/sdd/<plan>` workspace, resume-based fix loop, five-round breaker, new `re-review-prompt.md` / `task-reviewer-prompt.md` / `scripts/`), a skills compression sweep across all 12 vendored skills, and a ground-up `writing-good-tests.md` replacing `testing-anti-patterns.md`. Local re-applications: brainstorming's narrowed trigger restored (upstream's became *"You MUST use this before any creative work"*); `session-start` rewritten to Claude-Code-only after upstream made it inject the removed `using-superpowers` skill body; `${CLAUDE_PLUGIN_ROOT}` prefixes extended to the new SDD `scripts/`; 15 `superpowers:*` cross-references repointed and 2 pointers to removed skills dereferenced. The worktree-detection patch is **retired** — upstream absorbed it in v6.2.0. Upstream version-bump tooling dropped, since dev-forge versions via `/release`)
+- `forge-frontend-design`: `1.0.3` → `1.1.0` (minor — synced to `main @ 920824c3`, picking up `d029127f`, the only commit touching `plugins/frontend-design` since the previous pin. Full `SKILL.md` rewrite: the skill shifts from "implement polished frontend code" to a design-lead process — brainstorm → token plan (4–6 named hex values, 2+ typeface roles, ASCII wireframes) → self-critique against the brief → build — plus a calibration section naming the three looks AI-generated design currently converges on, and a new section on writing copy. The frontmatter `description` changed, so trigger behaviour differs. The SPDX-substitution patch is **retired**: upstream now ships `LICENSE.txt` inside the skill directory, so the `license: Complete terms in LICENSE.txt` pointer resolves and the file is vendored instead)
+
+**Marketplace:** `3.1.0` → `4.0.0` (major — driven by the forge-mattpocock major).
+
+**Breaking changes:** `forge-mattpocock` no longer ships the `caveman` and `zoom-out` skills.
+
+### Migration
+
+Only affects users who invoke `/caveman` or `/zoom-out`. Both skills are gone from the plugin; there is no replacement in the vendored subset — upstream deleted them outright.
+
+```
+/plugin uninstall forge-mattpocock
+/plugin install forge-mattpocock
+/reload-plugins
+```
+
+If you want to keep either skill, copy its `SKILL.md` out of git history (`git show v3.1.0:plugins/forge-mattpocock/skills/caveman/SKILL.md`) into your own `~/.claude/skills/` before updating.
+
+**Upstream pin state post-release:**
+- `obra/superpowers`: `v6.2.0` (`3dcbd5c4`) — was `v5.1.0` (`f2cbfbe`)
+- `mattpocock/skills`: `main @ 84fdeffd12` — was `main @ e3d8b735ef`
+- `anthropics/claude-plugins-official`: `main @ 920824c3` — was `main @ d68033bd`
+- `anthropics/claude-code`: unchanged — `forge-security` at `main @ 1c5f951a48`; `forge-commit` / `forge-deep-review` / `forge-hookify` / `forge-plugin-dev` at `main @ cc898dc369`. Upstream advanced to `2bb60696`, but path-scoped diffs confirm no commits touched any vendored subpath
+
 ## v3.1.0 — 2026-06-10
 
 Upstream sync release: forge-security adopts upstream's LLM-assisted review rewrite wholesale (the update deferred since the v2.10.0 check), and forge-mattpocock ports two upstream changes in the spirit of its keeper adaptation rather than verbatim.

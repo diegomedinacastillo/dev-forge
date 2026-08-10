@@ -31,7 +31,7 @@ Skim the repo to refresh your model of what exists. Use the project's domain lan
 
 ### 2. Identify the test seams
 
-Sketch the seams at which you're going to test the feature. Prefer existing seams over new ones, and use the highest seam possible; if new seams are needed, propose them at the highest point you can.
+Sketch the seams at which you're going to test the feature. Prefer existing seams over new ones, and use the highest seam possible; if new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better — the ideal number is one.
 
 Confirm with the user (one round, not an interview):
 

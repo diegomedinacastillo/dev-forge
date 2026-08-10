@@ -108,8 +108,8 @@ Which plugins depend on or complement each other.
 ### forge-mattpocock
 - **Independent** — alternative skills framework, works standalone
 - Curated from mattpocock/skills (pinned at HEAD of main, no upstream tags)
-- 8 skills: grill-me, grill-with-docs, to-prd, tdd, diagnose, improve-codebase-architecture, zoom-out, caveman
-- Adaptations: grill-with-docs and improve-codebase-architecture rewired to forge-keeper docs structure (CLAUDE.md / .claude/rules/ / docs/glossary.md / docs/adr/); to-prd outputs wave-organized plans to docs/plans/ (no GitHub assignment); zoom-out and caveman are unmodified
+- 6 skills: grill-me, grill-with-docs, to-prd, tdd, diagnose, improve-codebase-architecture
+- Adaptations: grill-with-docs and improve-codebase-architecture rewired to forge-keeper docs structure (CLAUDE.md / .claude/rules/ / docs/glossary.md / docs/adr/); to-prd outputs wave-organized plans to docs/plans/ (no GitHub assignment)
 - Excluded by design (justifications in customizations.json): triage / to-issues (issue-tracker workflows), write-a-skill (overlaps with skill-creator), git-guardrails (overlaps with forge-security + forge-hookify), setup-pre-commit (JS-only), migrate-to-shoehorn / scaffold-exercises (niche)
 - Coexists with forge-superpowers — but three skill pairs share trigger space; arbitration when both plugins are installed:
   - **Bugs/debugging**: `forge-superpowers:systematic-debugging` is the default for any bug or unexpected behavior; `forge-mattpocock:diagnose` only on explicit "/diagnose" or a performance-regression framing (reproduce → minimise → instrument loop).

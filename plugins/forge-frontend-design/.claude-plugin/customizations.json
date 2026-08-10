@@ -4,8 +4,8 @@
     "repo": "anthropics/claude-plugins-official",
     "path": "plugins/frontend-design",
     "ref": "main",
-    "commit": "d68033bd1a",
-    "fetched_at": "2026-05-21",
+    "commit": "920824c3e9509890fbec03ba6097014222393022",
+    "fetched_at": "2026-08-11",
     "check_url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design",
     "license": "Apache-2.0",
     "authors": [
@@ -14,11 +14,11 @@
     ]
   },
   "upstream_status": {
-    "last_checked": "2026-05-21",
+    "last_checked": "2026-08-11",
     "latest_ref": "main",
-    "latest_commit": "d68033bd1a",
+    "latest_commit": "920824c3e9509890fbec03ba6097014222393022",
     "has_updates": false,
-    "summary": "Upstream advanced (anthropics/claude-plugins-official) but no commits touched our subpath; tracking refreshed.",
+    "summary": "Synced to d029127f (2026-06-14), the only commit touching plugins/frontend-design since the previous pin. Full SKILL.md rewrite; LICENSE.txt now shipped inside the skill.",
     "changes": []
   },
   "customizations": [
@@ -38,10 +38,17 @@
     },
     {
       "id": "custom-03",
+      "type": "added",
+      "target": "skills/frontend-design/LICENSE.txt",
+      "summary": "Vendored the skill-local LICENSE.txt that upstream introduced in d029127f",
+      "reason": "Upstream now ships the Apache-2.0 text inside the skill directory, so the frontmatter's 'Complete terms in LICENSE.txt' pointer resolves as written. This replaces the previous SPDX-substitution patch, which existed only because that pointer dangled \u2014 fixing it at the source is preferable to carrying a local edit. custom-02 still excludes the plugin-root LICENSE"
+    },
+    {
+      "id": "custom-04",
       "type": "modified",
       "target": "skills/frontend-design/SKILL.md",
-      "summary": "Replaced frontmatter license 'Complete terms in LICENSE.txt' with SPDX id 'Apache-2.0' and inserted curation attribution comment after frontmatter",
-      "reason": "LICENSE.txt pointer was dangling (file deliberately excluded, custom-02); attribution comment required by repo convention for externally curated skills"
+      "summary": "Inserted the curation attribution comment after the frontmatter",
+      "reason": "Repo convention for externally curated skills (.claude/rules/plugin-authoring.md). Content otherwise unmodified from upstream"
     }
   ]
 }

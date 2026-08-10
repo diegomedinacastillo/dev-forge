@@ -4,16 +4,16 @@
     "repo": "mattpocock/skills",
     "path": "",
     "ref": "main",
-    "commit": "e3d8b735ef",
-    "fetched_at": "2026-06-10",
+    "commit": "84fdeffd12f2ee307994d1eb6feb48173b6e0502",
+    "fetched_at": "2026-08-11",
     "check_url": "https://github.com/mattpocock/skills/commits/main"
   },
   "upstream_status": {
-    "last_checked": "2026-06-10",
+    "last_checked": "2026-08-11",
     "latest_ref": "main",
-    "latest_commit": "e3d8b735ef",
+    "latest_commit": "84fdeffd12f2ee307994d1eb6feb48173b6e0502",
     "has_updates": false,
-    "summary": "Synced 2026-06-10: ported upstream seams rewrite into to-prd (custom-12) and upstream CONTEXT-FORMAT rule simplification into GLOSSARY-FORMAT.md; remaining upstream delta (productivity/teach skill, lessons docs) is outside our vendored set",
+    "summary": "Synced e3d8b735ef -> 84fdeffd12. Upstream restructured heavily; dev-forge kept its own skill names and file layout and ported content only.",
     "changes": []
   },
   "customizations": [
@@ -35,7 +35,7 @@
       "id": "custom-03",
       "type": "excluded",
       "target": "skills/misc/",
-      "summary": "Excluded misc bucket — not part of curated subset",
+      "summary": "Excluded misc bucket \u2014 not part of curated subset",
       "reason": "User selected only 6 skills (grill-me, grill-with-docs, to-prd, tdd, diagnose, triage)"
     },
     {
@@ -49,7 +49,7 @@
       "id": "custom-05",
       "type": "excluded",
       "target": "skills/engineering/to-issues/",
-      "summary": "Excluded — bound to GitHub issues",
+      "summary": "Excluded \u2014 bound to GitHub issues",
       "reason": "Out of scope for this curation; user only requested the 6 skills above"
     },
     {
@@ -57,34 +57,20 @@
       "type": "modified",
       "target": "skills/improve-codebase-architecture/SKILL.md",
       "summary": "Added on second-pass review. Re-pointed CONTEXT.md / CONTEXT-FORMAT.md references at forge-keeper docs structure (docs/glossary.md / GLOSSARY-FORMAT.md). LANGUAGE.md and DEEPENING.md copied unmodified; INTERFACE-DESIGN.md had one CONTEXT.md mention, now generic. Upstream path: skills/engineering/improve-codebase-architecture/SKILL.md.",
-      "reason": "Completes the engineering trinity (build → diagnose → improve). Architecture vocabulary aligns with the deep-modules concept already in the tdd skill."
-    },
-    {
-      "id": "custom-07",
-      "type": "added",
-      "target": "skills/zoom-out/SKILL.md",
-      "summary": "Included unmodified on second-pass review",
-      "reason": "Tiny skill (4 lines of body) that fills the 'help me understand this area' niche which the rest of the framework doesn't cover"
+      "reason": "Completes the engineering trinity (build \u2192 diagnose \u2192 improve). Architecture vocabulary aligns with the deep-modules concept already in the tdd skill."
     },
     {
       "id": "custom-08",
       "type": "excluded",
       "target": "skills/engineering/qa/",
       "summary": "Not in selected subset",
-      "reason": "User did not request this skill — forge-proactive-qa already covers QA in dev-forge"
-    },
-    {
-      "id": "custom-09",
-      "type": "added",
-      "target": "skills/caveman/SKILL.md",
-      "summary": "Included unmodified on second-pass review",
-      "reason": "Productivity skill: ultra-compressed communication mode. Self-contained, opt-in via explicit triggers ('caveman mode' / 'be brief'); no risk of accidental activation"
+      "reason": "User did not request this skill \u2014 forge-proactive-qa already covers QA in dev-forge"
     },
     {
       "id": "custom-09b",
       "type": "excluded",
       "target": "skills/productivity/write-a-skill/",
-      "summary": "Excluded — overlaps with claude-plugins-official/skill-creator",
+      "summary": "Excluded \u2014 overlaps with claude-plugins-official/skill-creator",
       "reason": "skill-creator (already used in this account) is the more sophisticated of the two. Two skills competing for the same triggers worsens activation for both."
     },
     {
@@ -99,27 +85,27 @@
       "type": "modified",
       "target": "skills/grill-with-docs/SKILL.md",
       "summary": "Adapted to forge-keeper documentation structure; added disable-model-invocation: true to frontmatter (absent upstream)",
-      "reason": "Upstream targets CONTEXT.md / CONTEXT-MAP.md. Dev Forge projects center docs around CLAUDE.md (root + zoned), .claude/rules/, docs/exemplars.md, docs/adr/, and (lazy) docs/glossary.md. The skill now grills against that layout. disable-model-invocation makes the skill slash-only, avoiding trigger competition with sibling grill-me (same pattern as zoom-out)."
+      "reason": "Upstream targets CONTEXT.md / CONTEXT-MAP.md. Dev Forge projects center docs around CLAUDE.md (root + zoned), .claude/rules/, docs/exemplars.md, docs/adr/, and (lazy) docs/glossary.md. The skill now grills against that layout. disable-model-invocation makes the skill slash-only, avoiding trigger competition with sibling grill-me."
     },
     {
       "id": "custom-11",
       "type": "removed",
       "target": "skills/grill-with-docs/CONTEXT-FORMAT.md",
-      "summary": "Removed — replaced by GLOSSARY-FORMAT.md aligned with forge-keeper docs",
+      "summary": "Removed \u2014 replaced by GLOSSARY-FORMAT.md aligned with forge-keeper docs",
       "reason": "Forge-keeper keeps domain language in docs/glossary.md (lazy), separate from CLAUDE.md's conventions/architecture role (which is line-limited)"
     },
     {
       "id": "custom-12",
       "type": "modified",
       "target": "skills/to-prd/SKILL.md",
-      "summary": "Removed all GitHub / issue-tracker assignment; output is a wave-organized plan saved to docs/plans/. 2026-06-10 sync: ported upstream step-2 rewrite (module decomposition → test seams: prefer existing seams, highest possible) keeping the one-round-confirmation and AFK-assumption local style",
+      "summary": "Removed all GitHub / issue-tracker assignment; output is a wave-organized plan saved to docs/plans/. 2026-06-10 sync: ported upstream step-2 rewrite (module decomposition \u2192 test seams: prefer existing seams, highest possible) keeping the one-round-confirmation and AFK-assumption local style",
       "reason": "User explicitly requested no GitHub assignment and plans organized by waves like forge-superpowers (parallel tasks within a wave, sequential between waves)"
     },
     {
       "id": "custom-13",
       "type": "excluded",
       "target": "skills/engineering/triage/",
-      "summary": "Excluded triage skill — fundamentally an issue-tracker workflow",
+      "summary": "Excluded triage skill \u2014 fundamentally an issue-tracker workflow",
       "reason": "User opted out: without an issue tracker pumping work in, the skill has nothing to triage. The state machine and AGENT-BRIEF / OUT-OF-SCOPE patterns are independently useful but not bundled here."
     },
     {
@@ -141,7 +127,7 @@
       "type": "excluded",
       "target": "skills/productivity/handoff/",
       "summary": "Excluded new handoff skill (introduced 2026-05-06)",
-      "reason": "Agent transition documentation overlaps with forge-keeper:sync + docs/sessions/ logs, which already capture session handoffs in dev-forge. Different mental model — handoff writes a single file targeted at the next agent, forge-keeper persists structured session entries."
+      "reason": "Agent transition documentation overlaps with forge-keeper:sync + docs/sessions/ logs, which already capture session handoffs in dev-forge. Different mental model \u2014 handoff writes a single file targeted at the next agent, forge-keeper persists structured session entries."
     },
     {
       "id": "custom-17",
@@ -175,7 +161,7 @@
       "id": "custom-21",
       "type": "excluded",
       "target": ".out-of-scope/",
-      "summary": "Excluded upstream out-of-scope notes (added during 2026-04 → 2026-05 window)",
+      "summary": "Excluded upstream out-of-scope notes (added during 2026-04 \u2192 2026-05 window)",
       "reason": "Upstream project's own audit trail of rejected skill ideas; not part of curated skill content"
     },
     {
@@ -212,6 +198,48 @@
       "target": "skills/grill-with-docs/GLOSSARY-FORMAT.md",
       "summary": "Added glossary format reference, linked from grill-with-docs/SKILL.md; replaces upstream CONTEXT-FORMAT.md (removed in custom-11). 2026-06-10 sync: ported upstream CONTEXT-FORMAT.md rule simplification (aliases under _Avoid_, dropped flag-conflicts/relationships/example-dialogue rules and their template sections)",
       "reason": "Forge-keeper keeps domain language in docs/glossary.md, so the grilling skill needs a matching format reference. Documented as 'added' so the rsync --delete top-down sync does not delete this local-only file."
+    },
+    {
+      "id": "custom-27",
+      "type": "removed",
+      "target": "skills/caveman/, skills/zoom-out/",
+      "summary": "Dropped both skills, following upstream deletion",
+      "reason": "Upstream removed caveman (7d3ada9) and zoom-out (e112a6b) in the 2026-06 -> 2026-08 window. Previously vendored unmodified as custom-09 and custom-07; those entries are retired. References cleaned from README.md, plugins/forge-init/commands/install-all.md, plugin.json keywords, marketplace.json and docs/dependencies.md"
+    },
+    {
+      "id": "custom-28",
+      "type": "modified",
+      "target": "skills/to-prd/",
+      "summary": "Kept the to-prd name and the waves/docs-plans output after upstream renamed the skill to to-spec",
+      "reason": "Upstream to-spec publishes to an issue tracker, which is exactly what this adaptation removes; 'PRD organized by waves, saved to docs/plans/' describes the local behaviour more accurately. Ported the one substantive upstream change (seams: 'the fewer seams across the codebase, the better - the ideal number is one'). Did NOT adopt upstream's disable-model-invocation: true, since the local description is written for model invocation"
+    },
+    {
+      "id": "custom-29",
+      "type": "modified",
+      "target": "skills/diagnose/",
+      "summary": "Kept the diagnose name after upstream renamed it to diagnosing-bugs; ported the content additions",
+      "reason": "Ported the Redact section, the tightened Phase 1 wording, the 'Completion criterion \u2014 a tight loop that goes red' checklist, and the Phase 2 Minimise step. Kept the local domain-glossary line in place of upstream's CONTEXT.md reference, and made the hitl-loop.template.sh path ${CLAUDE_PLUGIN_ROOT}-absolute"
+    },
+    {
+      "id": "custom-30",
+      "type": "modified",
+      "target": "skills/tdd/",
+      "summary": "Ported the tautological-test anti-pattern and the seams framing; kept the local file layout",
+      "reason": "Upstream compressed tdd/SKILL.md and moved deep-modules.md / interface-design.md / refactoring.md into a new codebase-design skill that dev-forge does not vendor. Adopting the rewrite would have orphaned three companion files still referenced here, so only the additive content was ported"
+    },
+    {
+      "id": "custom-31",
+      "type": "modified",
+      "target": "skills/grill-me/, skills/grill-with-docs/",
+      "summary": "Both retained at their pre-restructure content; upstream versions are now stubs",
+      "reason": "Upstream gutted grill-me to 'Run a /grilling session' and grill-with-docs to a pointer at /grilling + /domain-modeling \u2014 both excluded from this subset. Adopting those stubs would delete the working content, so the local full-text versions are now dev-forge-maintained forks"
+    },
+    {
+      "id": "custom-32",
+      "type": "modified",
+      "target": "skills/improve-codebase-architecture/SKILL.md",
+      "summary": "Ported the 'Scope before you scan \u2014 YAGNI' git-hot-spot step; kept LANGUAGE.md / INTERFACE-DESIGN.md inline",
+      "reason": "Upstream replaced its inline glossary and interface-design references with pointers to the new codebase-design skill, and deleted LANGUAGE.md. Those files are vendored and referenced here, so only the additive scoping step was ported"
     }
   ]
 }
